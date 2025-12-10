@@ -119,14 +119,14 @@ class SnakeGame:
             (head_y + dir_y * self.cell_size) % self.height
         )
 
-        # Проверка на столкновение с собой
-        self.snake.insert(0, new_head)
-
-        # Проверяем столкновение с самим собой (кроме хвоста, который мы удалим позже)
-        # Проверяем все сегменты кроме будущего нового хвоста
-        if new_head in self.snake[1:-1]:
+        # Проверяем столкновение с телом, исключая хвост (он переместится)
+        # Проверяем все сегменты кроме последнего (хвоста)
+        if new_head in self.snake[:-1] and len(self.snake) > 1:
             self.game_over = True
             return False
+
+        # Добавляем новую голову
+        self.snake.insert(0, new_head)
 
         # Проверка на поедание еды
         if new_head == self.food:
